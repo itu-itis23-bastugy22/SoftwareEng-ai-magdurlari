@@ -138,50 +138,50 @@ This document states what HiveITU must do and how well. Section 2 lists the func
 
 ### 3.2 User Scenarios
 
-**SC-01 — Checking demand and starting a petition**
-**Persona:** P-01 — Elif, 2nd-year Computer Engineering student
+**SC-01 — Checking demand and starting a petition**  
+**Persona:** P-01 — Elif, 2nd-year Computer Engineering student  
 **Related requirements:** FR-01–FR-03, FR-06–FR-08, FR-13–FR-16
 
 Elif could not register for a full course last term. She registers, adds the course to her "want to take" list and sees that 87 students want it. She starts a quota petition with an AI-drafted text, collects signatures over two weeks and exports the petition as a PDF for the department.
 
-**SC-02 — Proposing an unoffered course**
-**Persona:** P-02 — Mert, 3rd-year student
+**SC-02 — Proposing an unoffered course**  
+**Persona:** P-02 — Mert, 3rd-year student  
 **Related requirements:** FR-13, FR-14, FR-17
 
 Mert starts an unoffered-course petition for a course the department no longer teaches, entering its name and a reason. When enough students sign it, HiveITU opens a community for the course, where the signers continue together.
 
-**SC-03 — Asking a course document before a midterm**
-**Persona:** P-02 — Mert
+**SC-03 — Asking a course document before a midterm**  
+**Persona:** P-02 — Mert  
 **Related requirements:** FR-23–FR-25, FR-27, FR-40
 
 The night before a midterm, Mert opens the week's slides in his course community, reads the questions others already asked and asks his own. The answer cites two slides; when a classmate asks almost the same question later, she gets Mert's stored answer at once. Mert reports an older answer that contradicts the slides.
 
-**SC-04 — Forming a study group**
-**Persona:** P-02 — Mert
+**SC-04 — Forming a study group**  
+**Persona:** P-02 — Mert  
 **Related requirements:** FR-09, FR-11, FR-12, FR-18–FR-21
 
 Mert follows a homework thread whose new comments appear while he reads. He creates a private study group, invites two classmates and accepts a third student's join request; the four plan their sessions in the group thread.
 
-**SC-05 — Moderating a community**
-**Persona:** P-03 — Zeynep, community moderator
+**SC-05 — Moderating a community**  
+**Persona:** P-03 — Zeynep, community moderator  
 **Related requirements:** FR-10, FR-22, FR-24, FR-40–FR-42
 
 Zeynep adds the new lecture slides and announces the homework deadline. In her queue she removes a flagged comment and deletes a reported answer, so the next question gets a new one.
 
-**SC-06 — Publishing a club event**
-**Persona:** P-04 — Can, club representative
+**SC-06 — Publishing a club event**  
+**Persona:** P-04 — Can, club representative  
 **Related requirements:** FR-30–FR-32
 
 Can publishes his club's Thursday talk at a campus building. Students see it in the calendar and on the map, and on Thursday the "happening now" filter shows it.
 
-**SC-07 — Exploring the campus by phone**
-**Persona:** P-05 — Burak, 1st-year student
+**SC-07 — Exploring the campus by phone**  
+**Persona:** P-05 — Burak, 1st-year student  
 **Related requirements:** FR-05, FR-28, FR-29, FR-33, FR-34, FR-36–FR-39
 
 Burak stays logged in on the mobile app. He checks in at the library and earns a badge, joins an evening football listing and opens his course community inside the app. A notification tells him that the listing time has changed, and his profile shows the new badge.
 
-**SC-08 — Preparing a new term**
-**Persona:** P-06 — Deniz, administrator
+**SC-08 — Preparing a new term**  
+**Persona:** P-06 — Deniz, administrator  
 **Related requirements:** FR-43–FR-47
 
 Deniz uploads the term's course list, fixes the three rows the system rejected, adds a new building with its check-in radius, creates a new club and gives moderator and club representative roles.
@@ -225,42 +225,42 @@ The diagrams show user goals only; steps inside a use case are described in Sect
 
 ![Accounts and access](uc-02.png)
 
-**Functionality covered:** T-01, T-11 / FR-01–FR-05, FR-39 / UC-01, UC-02, UC-17
+**Functionality covered:** T-01, T-11 / FR-01–FR-05, FR-39 / UC-01, UC-02, UC-17  
 **Diagram notes:** Course features in the mobile app use the login of UC-02; no second login is needed (FR-39).
 
 #### 3.3.3 Functionality-Specific Use Case Diagram — Courses and Petitions
 
 ![Courses and petitions](uc-03.png)
 
-**Functionality covered:** T-02, T-04 / FR-06–FR-08, FR-13–FR-17, FR-46 / UC-03, UC-05, UC-06
+**Functionality covered:** T-02, T-04 / FR-06–FR-08, FR-13–FR-17, FR-46 / UC-03, UC-05, UC-06  
 **Diagram notes:** Drafting with AI (UC-05 A1) extends both kinds of petition; exporting a PDF (UC-05 A3) extends creating a petition.
 
 #### 3.3.4 Functionality-Specific Use Case Diagram — Communities and Study Groups
 
 ![Communities and study groups](uc-04.png)
 
-**Functionality covered:** T-03, T-05 / FR-09–FR-12, FR-18–FR-21 / UC-04, UC-07
+**Functionality covered:** T-03, T-05 / FR-09–FR-12, FR-18–FR-21 / UC-04, UC-07  
 **Diagram notes:** Publishing an announcement (UC-04 A1) extends taking part in a community; it is open to the community's moderators and to administrators.
 
 #### 3.3.5 Functionality-Specific Use Case Diagram — AI Course Document Assistant
 
 ![AI course document assistant](uc-05.png)
 
-**Functionality covered:** T-06 / FR-22–FR-27 / UC-08, UC-09
+**Functionality covered:** T-06 / FR-22–FR-27 / UC-08, UC-09  
 **Diagram notes:** Reporting a wrong answer (UC-08 A3) extends asking a document; the report is handled in UC-15.
 
 #### 3.3.6 Functionality-Specific Use Case Diagram — Listings, Events and Badges
 
 ![Listings, events and badges](uc-06.png)
 
-**Functionality covered:** T-07, T-08, T-09 / FR-28–FR-35, FR-47 / UC-10–UC-13
+**Functionality covered:** T-07, T-08, T-09 / FR-28–FR-35, FR-47 / UC-10–UC-13  
 **Diagram notes:** All use cases in this diagram are Should features.
 
 #### 3.3.7 Functionality-Specific Use Case Diagram — Notifications, Moderation and Administration
 
 ![Notifications, moderation and administration](uc-07.png)
 
-**Functionality covered:** T-10, T-12 / FR-36–FR-38, FR-40–FR-48 / UC-14–UC-16
+**Functionality covered:** T-10, T-12 / FR-36–FR-38, FR-40–FR-48 / UC-14–UC-16  
 **Diagram notes:** The automatic content check runs when a listing, thread or comment is posted (UC-04, UC-10) and calls the AI service; flagged items are handled in UC-15. Administration is web only.
 
 ### 3.4 Use Cases
