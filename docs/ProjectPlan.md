@@ -10,14 +10,14 @@
 | **Group name / number** | AI Mağdurları |
 | **Group members** | Yusuf Ensar Baştuğ — 150220108, Cemalcan Sağlam — 150220721, Hamza Can — 150220005, Furkan Efe Öztürk — 150230095, Cenk Halis — 150230711 |
 | **Instructor** | Prof. Dr. Tolga Ovatman, Assoc. Prof. Dr. Ayşe Tosun |
-| **Submission date** | 2026-11-07 (v1.1); 2026-10-25 (v1.0) |
-| **Document version** | 1.1 |
+| **Submission date** | 2026-11-26 (v1.2); 2026-11-07 (v1.1); 2026-10-25 (v1.0) |
+| **Document version** | 1.2 |
 
 ---
 
 ## Changelog
 
-Version 1.1 revises the plan after the instructor's feedback on v1.0. Work done until 2026-11-08 keeps its v1.0 owners, sizes and dates; all changes apply from 2026-11-09. Section numbers refer to this document.
+v1.1 revised the plan after the instructor's feedback (work done until 2026-11-08 kept its v1.0 data); v1.2 aligns it with Requirements Specification v1.1 and changes no dates before 2026-11-26. Section numbers refer to this document.
 
 
 | Date | Plan version | Section(s) | Change | Reason |
@@ -30,13 +30,16 @@ Version 1.1 revises the plan after the instructor's feedback on v1.0. Work done 
 | 2026-11-07 | 1.1 | 1.1, 1.3, 2 | T-06 renamed **AI Course Document Assistant**: course documents are pre-loaded and students chat with them directly; new WBS-6.6 question cache (stored answers reused before calling the AI API) and WBS-6.7 shared questions per document | Feedback on the slide assistant design |
 | 2026-11-07 | 1.1 | 2, 5 | New WBS-13.5 mock API server and seed data, so screens are built against the OpenAPI mock before their APIs exist | Feedback: make the work as parallel as possible |
 | 2026-11-07 | 1.1 | 2, 7 | New WBS-16.4 effort, token and plan tracking: every WBS activity is an issue on GitHub Projects; hours by category and agent tokens (`ccusage`) logged weekly | Feedback: living plan, token reporting |
-| 2026-11-07 | 1.1 | 1.2, 1.4 | Monthly spending limit and budget alerts on the AI API key; token usage of every AI call logged (NFR-15, NFR-16 in the Requirements Specification) | Feedback: keep AI service costs under control |
+| 2026-11-07 | 1.1 | 1.2, 1.4 | Monthly spending limit and budget alerts on the AI API key; token usage of every AI call logged (NFR-12 in Requirements Specification v1.1) | Feedback: keep AI service costs under control |
 | 2026-11-07 | 1.1 | 3, 4, 5 | Schedule rebuilt from member availability (8 h/week from 9 Nov, one activity at a time); Gantt and PERT drawn from the same table as the allocations; PERT shows member hand-offs and the critical chain; Gantt shows full activity names | Feedback: inconsistent durations, hand-offs not visible, unreadable charts |
 | 2026-11-07 | 1.1 | 3, 5 | Seventeen implementation activities not yet started reduced by one size (S → T, M → S), since their design moved to T-17 | Keep the plan within capacity |
 | 2026-11-07 | 1.1 | 5 | Must work and testing end 19 Dec, leaving 5 days before the 25 Dec code freeze; Should activities of T-07–T-10 and WBS-4.3 (28 h) are a fallback: only if the schedule slips, and with the Product Owner's and the TA's approval, they are dropped first; Should work not finished and regression-tested by 18 Dec is not included in v1.0.0; each activity has a named backup | Feedback: buffer before code freeze, single-person dependency |
 | 2026-11-07 | 1.1 | 4 | Member effort 286 h → 368 h, 86% of the 426 h capacity | Result of the changes above |
 | 2026-11-07 | 1.1 | 6 | New risks R-15 (wrong cached answer reused), R-16 (critical-chain member unavailable), R-17 (AI API cost); R-07, R-09, R-11, R-12 updated | New features and feedback |
 | 2026-11-07 | 1.1 | 1.1, 5 | Report deadlines checked against the course calendar; Software Test report moved from 2026-12-27 to 2026-12-24, before the code freeze (its revision deadline); presentation in the week of 2026-12-28 | Feedback |
+| 2026-11-26 | 1.2 | 1.1–1.4, 2 | Aligned with Requirements Specification v1.1: assistant answers only from the opened document; clubs and petition threshold added to WBS-12.2/12.3 (club and location parts Should); notifications as in FR-36; AI limit 20 USD/month | Requirements Specification v1.1 |
+| 2026-11-26 | 1.2 | 4, 5 | WBS-8.3 and 7.2 moved from Cemalcan to Hamza; Should code work ends by 18 Dec | Should rule (Section 5.2) |
+| 2026-11-26 | 1.2 | 1.1, 3, 6, 7 | First AI-share check moved from the end of Sprint 3 (22 Nov) to the end of Sprint 4 (6 Dec); issues may cover several WBS activities and list their WBS IDs | Too few pull requests by 22 Nov; issue structure of the repository |
 
 ---
 
@@ -54,8 +57,8 @@ ITU students follow course demand, quota problems and campus life through scatte
 - Course communities with announcements, discussion threads and auto-refreshing comments
 - Collective petitions with signatures, AI-assisted drafting and PDF export, including proposals for unoffered courses
 - Course study groups (public/private, invitations, join requests)
-- AI course document assistant: course slides are pre-loaded into each course's document library by moderators; students open a document and ask directly; answers come only from the course's documents, with slide/page references; questions and answers are stored per document, shown to other students, and reused before any AI API call
-- Social listings (pick-up football, board games, team sports) with capacity and join/leave
+- AI course document assistant: course slides are pre-loaded into each course's document library by moderators; students open a document and ask directly; answers come only from the opened document, with slide/page references; questions and answers are stored per document, shown to other students, and reused before any AI API call
+- Social listings (sports, games and other activities) with capacity and join/leave
 - Event calendar & campus map based on predefined campus locations
 - Campus badge game (location check-in and activity badges)
 - In-app notifications & user profiles
@@ -63,7 +66,7 @@ ITU students follow course demand, quota problems and campus life through scatte
 - Moderation & admin panel (web only), cloud deployment and CI/CD
 - Automated and manual testing (functional, exploratory, usability, regression)
 
-**Priorities within the scope:** T-07 Social Listings, T-08 Event Calendar & Campus Map (web screens), T-09 Campus Badge Game, T-10 Notifications & Profiles and the petition PDF export (WBS-4.3) are **Should** features. They stay in scope as agreed in the project charter and are scheduled after the Must work of their owners. Only if the schedule slips, and with the Product Owner's and the TA's approval, are they the first to be dropped (fallback plan in Section 5.2). All other in-scope features are **Must**.
+**Priorities within the scope:** T-07 Social Listings, T-08 Event Calendar & Campus Map (web screens), T-09 Campus Badge Game, T-10 Notifications & Profiles, the petition PDF export (WBS-4.3) and club and location administration (in WBS-12.2/12.3) are **Should** features. They stay in scope as agreed in the project charter and are scheduled after the Must work of their owners. Only if the schedule slips, and with the Product Owner's and the TA's approval, are they the first to be dropped (fallback plan in Section 5.2). All other in-scope features are **Must**.
 
 **Optional scope:**
 
@@ -75,7 +78,7 @@ ITU students follow course demand, quota problems and campus life through scatte
 **Out of scope:**
 
 - Real-time chat, file sharing and voice/video calls in study groups
-- Sharing PDF copies of books; instructor ratings and reviews; document upload by students
+- Sharing PDF copies of books; instructor ratings and reviews; document upload by users without the moderator role
 - Training or fine-tuning AI models
 - Integration with ITU's official student information system (course data is uploaded by administrators as CSV)
 - Free-form location picking, continuous/background location tracking and storing location history
@@ -85,11 +88,11 @@ ITU students follow course demand, quota problems and campus life through scatte
 
 - **Time:** The plan covers 11 weeks, from 2026-10-12 (Sprint 1) to 2026-12-28 (week of the final presentation), in two-week sprints. Code freeze and the v1.0.0 release are on 2026-12-25. Report deadlines were checked against the course calendar: Project Plan 2026-10-25, Requirements Specification 2026-11-08, Requirements Analysis 2026-11-29, Software Design 2026-12-13, Software Test 2026-12-24 (due in the week of 2026-12-21; its revision deadline is the code freeze); demo 2026-12-26 and presentation in the week of 2026-12-28.
 - **Team:** 5 members. Until 2026-11-08 each member worked 7 hours per week; from 2026-11-09 the plan uses 8 hours per week per member (0.2 FTE, with 1 FTE = 40 hours). Human capacity is 140 h + 286 h = 426 h (10.65 man-weeks).
-- **AI agents:** Claude (AI-01) and Gemini (AI-02) work as team members under the supervision of the assigned member. For coding activities the plan assumes the AI agent produces about 80% of the work and the member about 20%. This share is **provisional**: from 2026-11-09 member hours and agent tokens are logged per pull request and compared with the plan at the end of Sprint 3 (2026-11-22); the estimates are updated if the measured share differs (Section 3).
+- **AI agents:** Claude (AI-01) and Gemini (AI-02) work as team members under the supervision of the assigned member. For coding activities the plan assumes the AI agent produces about 80% of the work and the member about 20%. This share is **provisional**: from 2026-11-09 member hours and agent tokens are logged per pull request and compared with the plan at the end of Sprint 4 (2026-12-06); the estimates are updated if the measured share differs (Section 3).
 - **Where human effort goes:** with AI agents generating most of the code, the members' part of a coding activity is mostly specifying, reviewing and testing. Member hours of coding activities are therefore counted as 40% specification (analysis & design), 25% review (testing) and 35% hands-on coding (Section 3).
 - **Technology:** Python/FastAPI, MySQL 8, React + TypeScript (MUI), Expo (React Native), Claude API (Claude Haiku 5.5), sentence-transformers and Chroma for document search, Brevo for email, Docker, GitHub Actions and Railway; a mock API server generated from the OpenAPI contract for parallel frontend work.
 - **Budget:** Only free tiers and small costs: Railway Hobby plan (about 5 USD per month after deployment starts), Claude Haiku API usage for the product and the members' existing AI agent subscriptions. The API key has a monthly spending limit with budget alerts, and every AI call's token usage is logged.
-- **Process:** Test-first development; every WBS activity is an issue on the GitHub Projects board with estimate, owner, backup, priority and status; feature branches and pull requests with at least one approving review; no direct commits to main; hours and tokens logged weekly (WBS-16.4).
+- **Process:** Test-first development; every WBS activity is tracked in a GitHub issue (one issue may cover several WBS activities of one feature) with estimate, owner, backup, priority and status; feature branches and pull requests with at least one approving review; no direct commits to main; hours and tokens logged weekly (WBS-16.4).
 
 ### 1.2 Deliverables
 
@@ -114,13 +117,13 @@ These are the products of the project; all reports together form the Documentati
 | T-03 | Course Communities & Discussions | Course community pages with announcements, threads and comments that auto-refresh while open | D-01, D-02, D-03 |
 | T-04 | Collective Petitions | Petition campaigns with signatures, AI-assisted drafting, PDF export; unoffered-course proposals that open a community after a demand threshold | D-01, D-02, D-04 |
 | T-05 | Course Study Groups | Public/private groups attached to a course community with invitations, join requests and owner permissions | D-01, D-02 |
-| T-06 | AI Course Document Assistant | Course document library loaded by moderators; direct chat with a document; answers only from the course's documents with slide/page references; question cache before the AI API call; shared questions per document; access for community members only | D-01, D-02, D-04 |
+| T-06 | AI Course Document Assistant | Course document library loaded by moderators; direct chat with a document; answers only from that document with slide/page references; question cache before the AI API call; shared questions per document; access for community members only | D-01, D-02, D-04 |
 | T-07 | Social Listings (Should) | Categorized listings any user can create, with place, time, capacity and join/leave | D-01, D-02, D-03 |
 | T-08 | Event Calendar & Campus Map (Should) | Events published by clubs and the university at predefined campus locations; calendar, map and happening-now filter | D-01, D-02, D-03 |
 | T-09 | Campus Badge Game (Should) | Check-in at campus locations within a radius, location and activity badges, badge collection | D-01, D-03 |
 | T-10 | Notifications & User Profiles (Should) | In-app notification center and profiles showing badges, communities and listings | D-01, D-02, D-03 |
 | T-11 | Client Application Foundation | UI/UX design, web and mobile app skeletons, embedded web view and auth handoff between mobile and web | D-02, D-03 |
-| T-12 | Moderation & Admin Panel | Content reporting, AI moderation, user/role management, course CSV upload, campus location management (web only) | D-01, D-02, D-04 |
+| T-12 | Moderation & Admin Panel | Content reporting, AI moderation, user/role management, course CSV upload, petition threshold, club and campus location management (web only) | D-01, D-02, D-04 |
 | T-13 | Infrastructure & Deployment | Docker environment, mock API server, CI/CD pipelines, Railway deployment, code freeze and release | D-05 |
 | T-14 | Testing & Quality Assurance | Test strategy, integration, E2E, mobile UI and non-functional tests, manual test design and execution, usability and regression testing, coverage reporting | D-06 |
 | T-15 | Documentation & Reporting | Course reports, user guide, AI usage report, demo and final presentation | D-07 |
@@ -131,19 +134,19 @@ These are the products of the project; all reports together form the Documentati
 
 | Quality attribute | Requirement / concern | How it will be assessed |
 |---|---|---|
-| Security | Only verified `@itu.edu.tr` users; passwords hashed; JWT expiry; role-based access on every endpoint; private study groups and course documents visible only to members; secrets never stored in the repository | Authorization tests for every role (WBS-14.2); dependency scan and basic OWASP checks (WBS-14.4); review of secrets configuration |
+| Security | Only verified `@itu.edu.tr` users; passwords hashed; JWT expiry; role-based access on every endpoint; study group threads and course documents visible only to members; secrets never stored in the repository | Authorization tests for every role (WBS-14.2); dependency scan and basic OWASP checks (WBS-14.4); review of secrets configuration |
 | Performance | API responses under 500 ms (p95) for list/detail endpoints at 50 concurrent users; stored (cached) assistant answers under 1 s, new answers within 10 s; comment refresh every 5–10 s without noticeable load | Load test on the deployed API (WBS-14.4); timing of assistant queries (WBS-6.5) |
 | Usability | Responsive web UI usable on phones; consistent MUI-based design across web and mobile; main flows (sign a petition, join a listing, check in) completable in ≤ 3 steps | Wireframe review (WBS-11.4); usability test with 3–5 students (WBS-14.7) |
 | Reliability | Clear error messages; failed AI or email calls do not break core flows; database migrations reversible; automatic redeploy from main | Integration tests with mocked external services (WBS-14.2); deployment checks after each merge (WBS-13.3) |
-| Privacy | Location checked only at check-in and never stored as history; only badge results saved; course documents shared only within the course community | Code review of location handling; data model review in the Software Design report |
+| Privacy | Location checked only at check-in and never stored as history; only the visited campus location and badges saved; course documents shared only within the course community | Code review of location handling; data model review in the Software Design report |
 | Maintainability | Test-first development, CI on every PR, shared TypeScript API types for web and mobile, design decisions recorded as ADRs, documented setup | CI status and coverage report (≥ 70% backend); review checklist in the PR template; ADR review (WBS-17.4) |
-| Cost | AI API spending stays within the team's monthly limit; alerts before it is reached; token usage of every call logged; repeated questions served from stored answers | Provider console configuration (WBS-13.3); token log and cache hit count (WBS-6.5) |
+| Cost | AI API spending stays within 20 USD per month; alerts at 80% of the limit; token usage of every call logged; repeated questions served from stored answers | Provider console configuration (WBS-13.3); token log and cache hit count (WBS-6.5) |
 
 ---
 
 ## 2. Project Plan — Work Breakdown Structure (WBS)
 
-Each task from Section 1.3 is decomposed into activities sized on the five-level scale T = Tiny · S = Small · M = Medium · L = Large · XL = Extra-large. Activities new in v1.1 are marked *(new)*.
+Each task from Section 1.3 is decomposed into activities sized on the five-level scale T = Tiny · S = Small · M = Medium · L = Large · XL = Extra-large.
 
 | WBS activity ID | Parent task ID | Activity / subtask | Description / completion condition | Size | Priority |
 |---|---|---|---|---|---|
@@ -166,11 +169,11 @@ Each task from Section 1.3 is decomposed into activities sized on the five-level
 | WBS-5.2 | T-05 | Web study group screens | Group list, creation, invitation and group thread screens work | T | Must |
 | WBS-6.1 | T-06 | Slide search prototype (pypdf, sentence-transformers, Chroma) | Prototype answers a question from a sample PDF with a page reference | S | Must |
 | WBS-6.2 | T-06 | Course document library: slide upload & indexing | Moderators/admins load slide PDFs; they are chunked, embedded and stored in Chroma per course | S | Must |
-| WBS-6.3 | T-06 | Question answering API with slide/page references | API answers only from course slides with slide/page references; access limited to community members | S | Must |
+| WBS-6.3 | T-06 | Question answering API with slide/page references | Answers only from the opened document with slide/page references; members only | S | Must |
 | WBS-6.4 | T-06 | Web document chat screen | Student opens a document and asks directly; answers shown with references | T | Must |
 | WBS-6.5 | T-06 | Answer quality & cache evaluation | Accuracy, cache reuse and cached/uncached response time measured on a sample question set; results documented | T | Must |
-| WBS-6.6 | T-06 | Question cache (local lookup before API call) *(new)* | Normalized exact match, then similarity match on stored questions per document; stored answer returned with no API call; stale answers regenerated | S | Must |
-| WBS-6.7 | T-06 | Shared questions per document *(new)* | API and web section list earlier questions with answers per document, most asked first; report-wrong-answer action | S | Must |
+| WBS-6.6 | T-06 | Question cache (local lookup before API call) | Normalized exact match, then similarity match on stored questions per document; stored answer returned with no API call; stale answers regenerated | S | Must |
+| WBS-6.7 | T-06 | Shared questions per document | API and web section list earlier questions with answers per document, most asked first; report-wrong-answer action | S | Must |
 | WBS-7.1 | T-07 | Listing API (categories, capacity, join/leave) | Listings CRUD with categories, capacity and join/leave; capacity enforced | S | Should |
 | WBS-7.2 | T-07 | Web listing screens | Listing list, detail, create and join screens work on web | T | Should |
 | WBS-7.3 | T-07 | Mobile listing screens | Listing list, detail, create and join screens work on mobile | T | Should |
@@ -182,30 +185,30 @@ Each task from Section 1.3 is decomposed into activities sized on the five-level
 | WBS-9.2 | T-09 | Mobile badge game screens | Map, check-in and badge collection screens on mobile | T | Should |
 | WBS-9.3 | T-09 | Location simulation mode for testing & demo | Developer/demo mode simulates a location to trigger check-ins | T | Should |
 | WBS-9.4 | T-09 | Campus field test of check-in radii | Check-in tested at several campus locations; radii adjusted | T | Should |
-| WBS-10.1 | T-10 | Notification & profile API | Notifications created for replies, listing participants, petition updates and badges; profile API | T | Should |
+| WBS-10.1 | T-10 | Notification & profile API | Notifications for the events of FR-36; profile API | T | Should |
 | WBS-10.2 | T-10 | Web notification center & profile | Notification center and profile pages on web | T | Should |
 | WBS-10.3 | T-10 | Mobile notification & profile screens | Notification and profile screens on mobile | T | Should |
 | WBS-11.1 | T-11 | Expo learning spike & app skeleton | Expo app runs on Android and iOS with navigation, theme and shared API client | M | Must |
 | WBS-11.2 | T-11 | Embedded web view, web embed mode & auth handoff | Course features open in an embedded web view with auth handoff; web embed mode hides web navigation | T | Must |
 | WBS-11.3 | T-11 | Web app skeleton (Vite, routing, MUI theme, API client) | Web app runs with routing, MUI theme and shared API client | S | Must |
 | WBS-11.4 | T-11 | UI/UX wireframes & design system (web & mobile) | Wireframes for main web and mobile screens and a basic design system approved by the team | S | Must |
-| WBS-12.1 | T-12 | Content reporting & AI moderation | Users report content; AI flags inappropriate listings/comments for moderators | T | Must |
-| WBS-12.2 | T-12 | Admin panel web screens | Admin screens for users, roles, course CSV upload and campus locations | T | Must |
-| WBS-12.3 | T-12 | Admin APIs (users, roles, course CSV, locations) | Admin endpoints for users, roles, CSV upload and locations, admin-only | T | Must |
+| WBS-12.1 | T-12 | Content reporting & AI moderation | Users report content; AI flags inappropriate listings, threads and comments for moderators | T | Must |
+| WBS-12.2 | T-12 | Admin panel web screens | Admin screens for users, roles, CSV upload, threshold; clubs and locations (Should) | T | Must |
+| WBS-12.3 | T-12 | Admin APIs (users, roles, CSV, threshold, clubs, locations) | Admin endpoints for users, roles, CSV upload, threshold; clubs and locations (Should) | T | Must |
 | WBS-13.1 | T-13 | Docker development environment | Backend and MySQL start with one Docker Compose command | T | Must |
 | WBS-13.2 | T-13 | CI pipeline for backend, web & mobile | CI runs lint and tests for backend, web and mobile on every PR | S | Must |
 | WBS-13.3 | T-13 | Railway deployment, secrets & migrations | main deploys automatically to Railway; secrets and migrations handled; AI API spending limit and alerts set | S | Must |
 | WBS-13.4 | T-13 | Code freeze & v1.0.0 release | Code freeze; v1.0.0 release tagged on main and deployed | T | Must |
-| WBS-13.5 | T-13 | Mock API server & seed data *(new)* | Mock server generated from the OpenAPI contract with seed data; web and mobile screens run against it | T | Must |
+| WBS-13.5 | T-13 | Mock API server & seed data | Mock server generated from the OpenAPI contract with seed data; web and mobile screens run against it | T | Must |
 | WBS-14.1 | T-14 | Test strategy & test plan (automated + manual) | Test-first rules, naming, coverage targets, manual test rounds and devices defined | T | Must |
 | WBS-14.2 | T-14 | Backend integration & API tests | Integration and contract tests cover all API modules and run in CI | S | Must |
 | WBS-14.3 | T-14 | Web E2E (Playwright) & mobile UI tests | Playwright E2E tests for main web flows and mobile UI tests for native screens pass in CI | S | Must |
 | WBS-14.4 | T-14 | Non-functional tests (performance, security) & coverage report | Response time and basic security checks done; coverage report published | T | Must |
-| WBS-14.5 | T-14 | Manual test case design *(new)* | Manual test cases written from the acceptance criteria; every user story covered | S | Must |
-| WBS-14.6 | T-14 | Manual functional & exploratory testing *(new)* | Test rounds at sprint ends on web, Android and iOS; defects recorded as issues | S | Must |
-| WBS-14.7 | T-14 | Usability test with 3–5 students *(new)* | Task-based walkthrough held; findings recorded and prioritised | T | Must |
-| WBS-14.8 | T-14 | Bug triage & regression testing *(new)* | Defects triaged; fixes re-tested; manual regression suite passed before code freeze | T | Must |
-| WBS-15.1 | T-15 | Project Plan report | Project Plan released as project-plan-v1.0; revision v1.1 released | S | Must |
+| WBS-14.5 | T-14 | Manual test case design | Manual test cases written from the acceptance criteria; every user story covered | S | Must |
+| WBS-14.6 | T-14 | Manual functional & exploratory testing | Test rounds at sprint ends on web, Android and iOS; defects recorded as issues | S | Must |
+| WBS-14.7 | T-14 | Usability test with 3–5 students | Task-based walkthrough held; findings recorded and prioritized | T | Must |
+| WBS-14.8 | T-14 | Bug triage & regression testing | Defects triaged; fixes re-tested; manual regression suite passed before code freeze | T | Must |
+| WBS-15.1 | T-15 | Project Plan report | Released as project-plan-v1.0, v1.1 and v1.2 | S | Must |
 | WBS-15.2 | T-15 | Requirements Specification report (user stories) | Requirements Specification with user stories released | S | Must |
 | WBS-15.3 | T-15 | Requirements Analysis report | Requirements Analysis report released | S | Must |
 | WBS-15.4 | T-15 | Software Design report | Software Design report (architecture, ADRs, data model, API, UI) released | S | Must |
@@ -214,11 +217,11 @@ Each task from Section 1.3 is decomposed into activities sized on the five-level
 | WBS-16.1 | T-16 | Sprint planning, board & meeting management | Sprints planned and closed on the GitHub board; meetings held with notes | T | Must |
 | WBS-16.2 | T-16 | Customer communication & requirement intake | Customer meetings attended; customer-requests issues opened within 48 hours | T | Must |
 | WBS-16.3 | T-16 | Review coordination & AI usage tracking | Every PR reviewed by a teammate; AI usage section filled in every PR | T | Must |
-| WBS-16.4 | T-16 | Effort, token & plan tracking *(new)* | Hours by category and agent tokens (ccusage) logged weekly; WBS issues on GitHub Projects kept current; plan re-estimated each sprint | T | Must |
-| WBS-17.1 | T-17 | Analysis models *(new)* | Use case, domain, activity and sequence diagrams for the main flows reviewed | S | Must |
-| WBS-17.2 | T-17 | Architecture design & decision records (ADRs) *(new)* | Architecture drawn; each major decision recorded as an ADR with options, choice and reason | M | Must |
-| WBS-17.3 | T-17 | Document chat & question cache design *(new)* | Ingestion, retrieval, prompt, cache lookup order, similarity threshold and stale-answer rule documented | T | Must |
-| WBS-17.4 | T-17 | Design reviews *(new)* | Three review sessions with the team and the TA; decisions recorded in the ADRs | T | Must |
+| WBS-16.4 | T-16 | Effort, token & plan tracking | Hours by category and agent tokens (ccusage) logged weekly; issues and their WBS IDs kept current; plan re-estimated each sprint | T | Must |
+| WBS-17.1 | T-17 | Analysis models | Use case, domain, activity and sequence diagrams for the main flows reviewed | S | Must |
+| WBS-17.2 | T-17 | Architecture design & decision records (ADRs) | Architecture drawn; each major decision recorded as an ADR with options, choice and reason | M | Must |
+| WBS-17.3 | T-17 | Document chat & question cache design | Ingestion, retrieval, prompt, cache lookup order, similarity threshold and stale-answer rule documented | T | Must |
+| WBS-17.4 | T-17 | Design reviews | Three review sessions with the team and the TA; decisions recorded in the ADRs | T | Must |
 
 **WBS decomposition notes:**
 
@@ -229,7 +232,7 @@ Each task from Section 1.3 is decomposed into activities sized on the five-level
 - **Continuous work.** Report activities (WBS-15.x) follow the fixed course deadlines; project management and tracking (WBS-16.x) run over the whole project.
 - **Size.** No activity is larger than M, so every activity fits into one sprint.
 
-> **Course guideline note:** User stories for these subtasks are written in the separate requirements document (Requirements Specification, 2026-11-08); this project plan defines and sizes the subtasks.
+> **Course guideline note:** User stories for these subtasks are written in the separate requirements document (Requirements Specification v1.1, 2026-11-26); this project plan defines and sizes the subtasks.
 
 ---
 
@@ -333,7 +336,7 @@ Total effort is the work one developer would need without AI support; member hou
 4. **Phase of member hours:** For coding activities, member hours are split 40% specification and acceptance criteria (A), 25% review of the generated code and its tests (T) and 35% hands-on coding, integration and fixes (C). Learning spikes (WBS-6.1, 11.1) count fully as coding; the release (WBS-13.4) as testing. Analysis models, ADRs, design reviews, UI/UX design and the Requirements, Analysis and Design reports count as A; test activities, evaluation, the field test and the Software Test report as T; WBS-15.1, 15.6 and 16.x stay outside the split (M).
 5. **Result:** Total effort is 26.25 man-weeks, of which 368 member hours (9.19 man-weeks). Capacity is 426 h, so the plan uses 86% of it.
 
-**The 80% AI share and the 40/25/35 split are provisional.** The team had not measured them before v1.1. From 2026-11-09 each pull request records member hours by category and agent tokens (WBS-16.4). At the end of Sprint 3 (2026-11-22) the measured values replace the assumptions. If the AI share is below 70%, the Should activities are dropped in the order of Section 5.2 and the remaining activities are re-estimated.
+**The 80% AI share and the 40/25/35 split are provisional.** The team had not measured them before v1.1. From 2026-11-09 each pull request records member hours by category and agent tokens (WBS-16.4). At the end of Sprint 4 (2026-12-06) the measured values replace the assumptions; the check planned for Sprint 3 was moved because too few pull requests had been merged by 2026-11-22. If the AI share is below 70%, the Should activities are dropped in the order of Section 5.2 and the remaining activities are re-estimated.
 
 **Effort versus duration:** From 2026-11-09 a member has 8 hours per week. Continuous work (meetings, tracking, design reviews, manual test rounds, reports) takes its share of each week first; the remaining hours go to one activity at a time in priority order (Must features, then tests, then Should features). An activity's duration is therefore its member hours divided by the hours its owner has free in those weeks; the AI agent's work runs alongside the member and does not add calendar time. Section 5 is computed this way.
 
@@ -345,9 +348,9 @@ Total effort is the work one developer would need without AI support; member hou
 
 | Member ID | Student ID | Role(s) | Main responsibilities | Backup |
 |---|---|---|---|---|
-| M-01 Yusuf Ensar Baştuğ | 150220108 | Backend, Mobile & DevOps Developer / Project Manager | Core backend (auth, courses, communities, study groups, badges, notifications), architecture and ADRs, backend integration tests, CI pipeline, location simulation, release; sprint planning, design review organisation and plan tracking. Planned member effort: 1.98 man-weeks (≈79 h) | M-05 Cenk |
-| M-02 Cemalcan Sağlam | 150220721 | Mobile & Frontend Developer / Product Owner | Mobile screens, embedded web view and auth handoff, web screens (listings, events, study groups); analysis models, manual test case design, usability test, non-functional tests; customer (TA) communication and backlog prioritisation. Planned member effort: 1.85 man-weeks (≈74 h) | M-04 Furkan |
-| M-03 Hamza Can | 150220005 | Backend & AI Integration Developer / Scrum Master | AI services (document assistant, question cache, petition drafting, moderation), admin APIs, cache design and evaluation, ADRs, release support; meeting facilitation and board hygiene. Planned member effort: 1.73 man-weeks (≈69 h) | M-01 Yusuf |
+| M-01 Yusuf Ensar Baştuğ | 150220108 | Backend, Mobile & DevOps Developer / Project Manager | Core backend (auth, courses, communities, study groups, badges, notifications), architecture and ADRs, backend integration tests, CI pipeline, location simulation, release; sprint planning, design review organization and plan tracking. Planned member effort: 1.98 man-weeks (≈79 h) | M-05 Cenk |
+| M-02 Cemalcan Sağlam | 150220721 | Mobile & Frontend Developer / Product Owner | Mobile screens, embedded web view and auth handoff, web study group screens; analysis models, manual test case design, usability test, non-functional tests; customer (TA) communication and backlog prioritization. Planned member effort: 1.75 man-weeks (≈70 h) | M-04 Furkan |
+| M-03 Hamza Can | 150220005 | Backend & AI Integration Developer / Scrum Master | AI services (document assistant, question cache, petition drafting, moderation), admin APIs, web listing/event screens, cache design and evaluation, ADRs, release support; meeting facilitation and board hygiene. Planned member effort: 1.83 man-weeks (≈73 h) | M-01 Yusuf |
 | M-04 Furkan Efe Öztürk | 150230095 | Frontend Developer (Web) & UI/UX Designer / Documentation Lead | UI/UX design, web skeleton and most web screens, shared questions screen, admin panel UI, analysis models, E2E and usability tests, answer evaluation; coordination of all reports. Planned member effort: 1.95 man-weeks (≈78 h) | M-02 Cemalcan |
 | M-05 Cenk Halis | 150230711 | Backend, Mobile & DevOps Developer / QA Lead | Expo app foundation, mock API server, course demand and petition APIs, Docker and Railway deployment, cache design, ADRs; test strategy, manual test design and test rounds, review coordination, effort and token tracking. Planned member effort: 1.69 man-weeks (≈68 h) | M-01 Yusuf |
 | AI-01 Claude (AI agent) | — | AI agent | Code and test generation, diagram and documentation drafting, code review support; works only through an assigned member, output reviewed in pull requests | — |
@@ -411,7 +414,7 @@ Allocation is the average share of a full-time week (40 h) spent on the activity
 | WBS-6.7 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.47 (human-equivalent) |
 | WBS-7.1 | M-03 Hamza | Owner: specifies, reviews and integrates (backup: Yusuf); 4 h | 0.14 |
 | WBS-7.1 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.56 (human-equivalent) |
-| WBS-7.2 | M-02 Cemalcan | Owner: specifies, reviews and integrates (backup: Furkan); 2 h | 0.12 |
+| WBS-7.2 | M-03 Hamza | Owner: specifies, reviews and integrates (backup: Furkan); 2 h | 0.12 |
 | WBS-7.2 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.47 (human-equivalent) |
 | WBS-7.3 | M-02 Cemalcan | Owner: specifies, reviews and integrates (backup: Furkan); 2 h | 0.06 |
 | WBS-7.3 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.23 (human-equivalent) |
@@ -419,7 +422,7 @@ Allocation is the average share of a full-time week (40 h) spent on the activity
 | WBS-8.1 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.47 (human-equivalent) |
 | WBS-8.2 | M-03 Hamza | Owner: specifies, reviews and integrates (backup: Yusuf); 4 h | 0.14 |
 | WBS-8.2 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.56 (human-equivalent) |
-| WBS-8.3 | M-02 Cemalcan | Owner: specifies, reviews and integrates (backup: Furkan); 2 h | 0.12 |
+| WBS-8.3 | M-03 Hamza | Owner: specifies, reviews and integrates (backup: Furkan); 2 h | 0.12 |
 | WBS-8.3 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.47 (human-equivalent) |
 | WBS-8.4 | M-02 Cemalcan | Owner: specifies, reviews and integrates (backup: Furkan); 4 h | 0.09 |
 | WBS-8.4 | AI-01 Claude | Drafts code and tests (80% of the work) | 0.35 (human-equivalent) |
@@ -536,7 +539,7 @@ Allocation is the average share of a full-time week (40 h) spent on the activity
 
 ### 5.1 PERT Chart — Activity Sequence
 
-The PERT chart covers the work from 2026-11-09; activities finished before that date are grouped in the "Done work" node. Each node shows the WBS ID, a short name, duration in days, dates and owners. Grey arrows are dependencies, coloured dashed arrows are member hand-offs (the same member moving to their next activity), red marks the critical chain and dashed nodes are Should work.
+The PERT chart covers the work from 2026-11-09; activities finished before that date are grouped in the "Done work" node. Each node shows the WBS ID, a short name, duration in days, dates and owners. Grey arrows are dependencies, colored dashed arrows are member hand-offs (the same member moving to their next activity), red marks the critical chain and dashed nodes are Should work.
 
 <div class="landscape">
 
@@ -571,7 +574,7 @@ The PERT chart covers the work from 2026-11-09; activities finished before that 
 
 - **Time buffer:** 2026-12-20 to 2026-12-24 (5 days) between the end of Must work and testing and the code freeze; the release preparation (WBS-13.4) runs in it.
 - **Feature buffer (fallback plan):** 28 member hours of Should work (WBS-4.3, 7.2, 8.3, 9.1, 9.3, 9.4, 10.1, 10.2, 10.3) scheduled after the Must work of their owners. These features remain in scope as agreed in the charter. Only if the AI share falls short or a member loses a week, and with the Product Owner's and the TA's approval, they are dropped in the order WBS-9.4, 7.2, 8.3, 4.3, then the rest of T-09 and T-10.
-- **Should work after regression testing:** Should work must be finished and regression-tested by 2026-12-18 to go into v1.0.0. In this schedule WBS-8.3 and WBS-7.2 are planned after the regression window (2026-12-19 – 12-23), so they enter v1.0.0 only if earlier work finishes early and they pass regression by 2026-12-18; otherwise they are left out of v1.0.0. The field test WBS-9.4 runs until the code freeze (2026-12-25) and only adjusts check-in radii (configuration data), so it needs no new regression run.
+- **Should work after regression testing:** Should work must be finished and regression-tested by 2026-12-18 to go into v1.0.0. In this schedule all Should code work ends by 2026-12-18, inside the regression window (WBS-14.8); WBS-8.3 and WBS-7.2 were moved to Hamza in v1.2 for this. The field test WBS-9.4 runs until the code freeze (2026-12-25) and only adjusts check-in radii (configuration data), so it needs no new regression run.
 
 **Key-person cover.** The critical path depends on Hamza and Furkan. Hamza's activities pass to Yusuf (with Cenk, who co-designed the cache); Furkan's to Cemalcan, who already shares WBS-14.3 and 14.7. The backup drops their own Should work to make room.
 
@@ -612,7 +615,7 @@ The PERT chart covers the work from 2026-11-09; activities finished before that 
 | WBS-17.1 | Analysis models | Cemalcan, Furkan | 2026-11-09 | 2026-11-17 | 9 | Must |
 | WBS-17.3 | Document chat & question cache design | Hamza, Cenk | 2026-11-09 | 2026-11-16 | 8 | Must · critical chain |
 | WBS-5.1 | Study group, membership, invitation & join request API | Yusuf | 2026-11-12 | 2026-11-14 | 3 | Must |
-| WBS-12.3 | Admin APIs (users, roles, course CSV, locations) | Hamza | 2026-11-13 | 2026-11-15 | 3 | Must |
+| WBS-12.3 | Admin APIs (users, roles, CSV, threshold, clubs, locations) | Hamza | 2026-11-13 | 2026-11-15 | 3 | Must |
 | WBS-2.3 | Web course catalog & demand screens | Furkan | 2026-11-14 | 2026-11-16 | 3 | Must |
 | WBS-17.2 | Architecture design & decision records (ADRs) | Yusuf, Hamza, Cenk | 2026-11-14 | 2026-12-11 | 28 | Must |
 | WBS-12.1 | Content reporting & AI moderation | Hamza | 2026-11-15 | 2026-11-18 | 4 | Must |
@@ -642,11 +645,11 @@ The PERT chart covers the work from 2026-11-09; activities finished before that 
 | WBS-9.3 | Location simulation mode for testing & demo | Yusuf | 2026-12-07 | 2026-12-10 | 4 | Should |
 | WBS-4.3 | Petition PDF export | Yusuf | 2026-12-10 | 2026-12-13 | 4 | Should |
 | WBS-9.4 | Campus field test of check-in radii | Yusuf, Furkan | 2026-12-13 | 2026-12-25 | 13 | Should |
+| WBS-8.3 | Web event calendar & campus map | Hamza | 2026-12-14 | 2026-12-16 | 3 | Should |
 | WBS-14.8 | Bug triage & regression testing | Yusuf, Cemalcan, Furkan | 2026-12-14 | 2026-12-18 | 5 | Must |
 | WBS-15.5 | Software Test report & AI usage report | Cenk | 2026-12-14 | 2026-12-24 | 11 | Must |
+| WBS-7.2 | Web listing screens | Hamza | 2026-12-16 | 2026-12-18 | 3 | Should |
 | WBS-14.4 | Non-functional tests (performance, security) & coverage report | Cemalcan | 2026-12-16 | 2026-12-19 | 4 | Must |
-| WBS-8.3 | Web event calendar & campus map | Cemalcan | 2026-12-19 | 2026-12-21 | 3 | Should |
-| WBS-7.2 | Web listing screens | Cemalcan | 2026-12-21 | 2026-12-23 | 3 | Should |
 | WBS-13.4 | Code freeze & v1.0.0 release | Yusuf, Hamza | 2026-12-21 | 2026-12-24 | 4 | Must · critical chain |
 | WBS-15.6 | Demo, final presentation & user guide | Furkan, Cemalcan | 2026-12-25 | 2026-12-27 | 3 | Must |
 
@@ -683,7 +686,7 @@ Probability and impact are scored from 1 (lowest) to 5 (highest). The register i
 | R-03 | Railway deployment problems or plan limits/costs block the cloud deployment | 2 | 3 | 6 | WBS-13.3, WBS-13.4, WBS-9.4 |
 | R-04 | Changes, outages or usage limits of third-party services (Claude API, Brevo, AI agent subscriptions) | 2 | 3 | 6 | WBS-1.2, WBS-4.2, WBS-6.3, WBS-12.1 |
 | R-09 | Frontend–backend integration mismatches caused by parallel development | 2 | 3 | 6 | WBS-13.5, WBS-11.2, WBS-14.2, WBS-14.3 |
-| R-17 *(new)* | AI API costs exceed the budget | 2 | 3 | 6 | WBS-6.3, WBS-6.6, WBS-4.2, WBS-12.1, WBS-13.3 |
+| R-17 | AI API costs exceed the budget | 2 | 3 | 6 | WBS-6.3, WBS-6.6, WBS-4.2, WBS-12.1, WBS-13.3 |
 | R-05 | Privacy or copyright issues with course documents or location data | 2 | 4 | 8 | WBS-6.2, WBS-6.3, WBS-9.1 |
 | R-06 | GPS inaccuracy near or inside buildings makes check-ins unreliable | 3 | 2 | 6 | WBS-9.1, WBS-9.2, WBS-9.4 |
 | R-07 | The document assistant gives wrong or unsupported answers | 3 | 3 | 9 | WBS-6.2, WBS-6.3, WBS-6.5, WBS-6.6 |
@@ -692,8 +695,8 @@ Probability and impact are scored from 1 (lowest) to 5 (highest). The register i
 | R-11 | Defects or security issues in AI-generated code pass unnoticed | 3 | 4 | 12 | All implementation activities, WBS-14.4, WBS-14.6, WBS-16.3 |
 | R-12 | AI agents save less effort than the assumed 80% on coding activities | 3 | 4 | 12 | All coding activities, WBS-16.4 |
 | R-13 | Mobile work turns out larger than estimated | 3 | 4 | 12 | WBS-11.1, WBS-1.5, WBS-7.3, WBS-8.4, WBS-9.2, WBS-10.3 |
-| R-15 *(new)* | A wrong or outdated cached answer reaches many students, because one stored answer serves every later asker | 3 | 4 | 12 | WBS-6.6, WBS-6.7, WBS-6.5 |
-| R-16 *(new)* | A member on the critical chain (Hamza, Furkan) loses a week | 3 | 4 | 12 | WBS-6.6, WBS-6.7, WBS-14.3, WBS-14.7, WBS-6.5 |
+| R-15 | A wrong or outdated cached answer reaches many students, because one stored answer serves every later asker | 3 | 4 | 12 | WBS-6.6, WBS-6.7, WBS-6.5 |
+| R-16 | A member on the critical chain (Hamza, Furkan) loses a week | 3 | 4 | 12 | WBS-6.6, WBS-6.7, WBS-14.3, WBS-14.7, WBS-6.5 |
 | R-14 | Learning curve of new technologies (FastAPI, React/TypeScript, React Native/Expo, slide search) slows development | 4 | 4 | 16 | WBS-1.1, WBS-6.1, WBS-11.1, WBS-11.3 |
 
 | Impact ↓ / Probability → | 1 (Very low) | 2 (Low) | 3 (Medium) | 4 (High) | 5 (Very high) |
@@ -710,12 +713,12 @@ Probability and impact are scored from 1 (lowest) to 5 (highest). The register i
 |---|---|---|---|---|
 | R-14 | WBS-1.1, WBS-6.1, WBS-11.1, WBS-11.3 | Learning spikes and skeletons in Sprint 1; new-technology activities sized one level higher; AI agents used for explanations and examples | M-01 Yusuf | Pair programming with the member who learned faster; simplify the affected feature |
 | R-11 | Implementation activities, WBS-14.4, WBS-14.6, WBS-16.3 | Every AI output goes through a PR reviewed by a member who did not write the prompt; tests written first; manual test rounds by members who did not build the feature; regression testing before the freeze; security checks in WBS-14.4 | M-05 Cenk | Revert the change, add a regression test and record the error type in the AI usage report |
-| R-12 | All coding activities, WBS-16.4 | Member hours and agent tokens logged per PR from 2026-11-09; measured AI share compared with the plan at the end of Sprint 3 (2026-11-22) and every later sprint | M-01 Yusuf | Below 70%: drop Should work in the order of Section 5.2 and re-estimate the remaining activities |
+| R-12 | All coding activities, WBS-16.4 | Member hours and agent tokens logged per PR from 2026-11-09; measured AI share compared with the plan at the end of Sprint 4 (2026-12-06) and every later sprint | M-01 Yusuf | Below 70%: drop Should work in the order of Section 5.2 and re-estimate the remaining activities |
 | R-13 | WBS-11.1, WBS-1.5, WBS-7.3, WBS-8.4, WBS-9.2, WBS-10.3 | Expo learning spike first; course features via the embedded web view; mobile Should screens scheduled last | M-05 Cenk | Keep more features in the embedded web view; drop remaining Should mobile screens |
 | R-15 | WBS-6.6, WBS-6.7, WBS-6.5 | Answers carry references; "report wrong answer" on every shared question; stored answers marked stale when a document changes; similarity threshold tuned on the evaluation set | M-03 Hamza | Delete the answer so it is regenerated; reuse exact matches only |
 | R-16 | WBS-6.6, WBS-6.7, WBS-14.3, WBS-14.7, WBS-6.5 | Named backup for every activity (Section 4.2); backups take part in the design reviews of the activities they cover | M-01 Yusuf | Backup takes over and drops their own Should work; the 5-day buffer absorbs the rest |
 | R-07 | WBS-6.2–6.6 | Early prototype in Sprint 1; answers only from matching passages with references; "no answer" when nothing relevant is found; manual evaluation of answers and cache (WBS-6.5); design reviewed in WBS-17.4 | M-03 Hamza | Show the matching passages instead of a generated answer; tune how documents are split and searched |
-| R-08 | WBS-16.2, WBS-15.2 | Charter scope as the baseline; every request becomes a customer-requests issue prioritised by the PO against capacity | M-02 Cemalcan | Accept only high-value requests and move equivalent work to optional scope; document refusals with a reason |
+| R-08 | WBS-16.2, WBS-15.2 | Charter scope as the baseline; every request becomes a customer-requests issue prioritized by the PO against capacity | M-02 Cemalcan | Accept only high-value requests and move equivalent work to optional scope; document refusals with a reason |
 | R-10 | All activities in exam weeks | Members share exam dates at sprint planning; lighter work planned for those weeks; 58 h of unplanned capacity and a 5-day buffer before the freeze | M-03 Hamza | Use the buffer; move Should activities to the end or drop them; backups take over urgent items |
 | R-05 | WBS-6.2, WBS-6.3, WBS-9.1 | Documents visible only to the course community; uploader confirms sharing rights; location checked only at check-in and never stored | M-02 Cemalcan | Remove the affected content immediately; disable the feature until resolved |
 | R-03 | WBS-13.3, WBS-13.4, WBS-9.4 | Deploy early; identical Docker images locally and on Railway; spending limit set | M-05 Cenk | Run the demo from a local Docker deployment; switch to a free alternative (e.g. Render + Aiven MySQL) |
@@ -732,9 +735,9 @@ Probability and impact are scored from 1 (lowest) to 5 (highest). The register i
 
 The plan is a living document; it is updated at every sprint review from what the team logs.
 
-- **GitHub Projects board:** every WBS activity is an issue with its ID, estimate (member hours), owner, backup, priority (Must/Should), sprint and status. The board is the live version of Sections 4.2 and 5.
+- **GitHub Projects board:** every WBS activity is tracked in an issue that lists its WBS ID(s), estimate (member hours), owner, backup, priority (Must/Should), sprint and status; one issue may cover several WBS activities of one feature. The board is the live version of Sections 4.2 and 5.
 - **Hours by category:** each member logs hours on the issue as specification, review/testing or coding, which checks the split of Section 3.
 - **Agent tokens:** token usage of project-related AI agent sessions is recorded weekly per member with `ccusage` and kept in `docs/ai-usage/`; the AI usage report (WBS-15.5) summarises hours and tokens per activity.
-- **AI share check:** at the end of Sprint 3 (2026-11-22) and each later sprint, logged member hours on AI-assisted activities are compared with the estimates; the AI share and the remaining estimates are updated if they differ by more than 10 percentage points.
+- **AI share check:** at the end of Sprint 4 (2026-12-06) and each later sprint, logged member hours on AI-assisted activities are compared with the estimates; the AI share and the remaining estimates are updated if they differ by more than 10 percentage points.
 - **AI service cost:** the Anthropic API key used by the application has a monthly spending limit and alerts at 50% and 80% of it; the backend logs input and output tokens of every call.
 - **Responsible:** M-05 Cenk and M-01 Yusuf (WBS-16.4).
